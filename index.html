@@ -5,44 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="星書房暗記" />
-  <title>星書房暗記 - GAS同期＆司書さん付き</title>
+  <title>星書房暗記 - 完全版</title>
   <style>
     :root {
-      --bg: #FFF9F6;
-      --card: #FFFFFF;
-      --pink: #FF8FAB;
-      --pink-soft: #FFE5EC;
-      --lav: #8F7CE8;
-      --lav-soft: #EFEAFF;
-      --mint: #38B88A;
-      --mint-soft: #E1F7EE;
-      --peach: #FF9966;
-      --peach-soft: #FFF0E6;
-      --ink: #463B42;
-      --muted: #84767F;
-      --line: #F1E3E9;
-      --radius: 20px;
+      --bg: #FFF9F6; --card: #FFFFFF; --pink: #FF8FAB; --pink-soft: #FFE5EC;
+      --lav: #8F7CE8; --lav-soft: #EFEAFF; --mint: #38B88A; --mint-soft: #E1F7EE;
+      --peach: #FF9966; --peach-soft: #FFF0E6; --ink: #463B42; --muted: #84767F;
+      --line: #F1E3E9; --radius: 20px;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
-      margin: 0;
-      min-height: 100dvh;
+      margin: 0; min-height: 100dvh;
       font-family: "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
       background: radial-gradient(circle at 15% 15%, #FFEAF0 0%, transparent 35%),
                   radial-gradient(circle at 85% 80%, #ECE6FF 0%, transparent 38%), var(--bg);
-      color: var(--ink);
-      display: flex;
-      flex-direction: column;
-      padding-bottom: 96px;
+      color: var(--ink); display: flex; flex-direction: column; padding-bottom: 110px;
     }
     header {
       position: sticky; top: 0; z-index: 20;
       background: rgba(255, 249, 246, 0.92); backdrop-filter: blur(8px);
       border-bottom: 2px solid var(--line); padding: 10px 14px;
     }
-    .row { max-width: 1020px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .row { max-width: 1040px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .brand { font-weight: 800; color: #E45B82; display: flex; align-items: center; gap: 8px; }
-    .badge { font-size: 0.75rem; padding: 3px 9px; border-radius: 999px; background: var(--lav-soft); color: var(--lav); font-weight: 700; }
+    .badge { font-size: 0.74rem; padding: 3px 9px; border-radius: 999px; background: var(--lav-soft); color: var(--lav); font-weight: 700; }
     .badge.ok { background: var(--mint-soft); color: #197B58; }
     button { font-family: inherit; border: none; border-radius: 999px; padding: 8px 13px; font-weight: 700; cursor: pointer; }
     button:active { transform: scale(0.97); }
@@ -54,14 +40,13 @@
     .btn-soft { background: var(--lav-soft); color: #5645B5; }
     .btn-del { background: #FFE3E3; color: #C93B3B; }
 
-    main { max-width: 1020px; width: 100%; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+    main { max-width: 1040px; width: 100%; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
     .box { background: var(--card); border: 2px solid var(--line); border-radius: var(--radius); padding: 16px; box-shadow: 0 8px 22px rgba(240, 98, 138, 0.08); }
     select, input[type="text"] { font-family: inherit; border: 2px solid var(--line); border-radius: 12px; padding: 8px 11px; background: #FFFDFC; color: var(--ink); }
 
-    /* 暗記カード */
     .card-shell { border: 3px solid var(--pink-soft); border-radius: var(--radius); background: #fff; overflow: hidden; display: flex; flex-direction: column; min-height: 320px; max-height: 58dvh; }
     .card-shell.back { border-color: #D8CFFF; }
-    .card-top { padding: 9px 14px; background: var(--pink-soft); color: #D84A73; font-weight: 800; font-size: 0.85rem; display: flex; justify-content: space-between; }
+    .card-top { padding: 9px 14px; background: var(--pink-soft); color: #D84A73; font-weight: 800; font-size: 0.85rem; display: flex; justify-content: space-between; gap: 8px; }
     .card-shell.back .card-top { background: var(--lav-soft); color: #5544B3; }
     .card-body { padding: 18px; overflow-y: auto; flex: 1; line-height: 1.85; font-size: 1.06rem; }
     .card-body.img-only { display: flex; align-items: center; justify-content: center; }
@@ -69,7 +54,6 @@
     .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .actions.one { grid-template-columns: 1fr; }
 
-    /* リッチ装飾＆穴埋め */
     .hl-red { color: #D93848; font-weight: 700; }
     .hl-mark { background: linear-gradient(transparent 55%, #FFF176 55%); padding: 0 2px; border-radius: 3px; }
     .cloze {
@@ -79,7 +63,7 @@
     }
     .cloze.revealed { color: var(--ink); background: #E9FFF5; border-bottom-color: var(--mint); }
     .editor-area {
-      min-height: 180px; max-height: 360px; overflow-y: auto;
+      min-height: 170px; max-height: 340px; overflow-y: auto;
       border: 2px solid var(--line); border-radius: 14px; padding: 12px;
       background: #FFFDFC; line-height: 1.8; outline: none;
     }
@@ -89,11 +73,10 @@
     .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     @media (max-width: 780px) { .grid2 { grid-template-columns: 1fr; } }
 
-    /* 浮遊する星の司書さんマスコット */
     .librarian-wrap {
       position: fixed; bottom: 10px; left: 16px; z-index: 40;
       display: flex; align-items: flex-end; gap: 8px; pointer-events: none;
-      transition: transform 0.6s ease;
+      transition: transform 0.5s ease;
     }
     .librarian-wrap.docked { transform: translateX(-82%) !important; }
     .librarian-btn {
@@ -101,22 +84,23 @@
       animation: floatLibrarian 3.2s ease-in-out infinite;
       filter: drop-shadow(0 8px 12px rgba(143, 124, 232, 0.25));
     }
+    .librarian-btn.happy { animation: hopLibrarian 0.65s ease; }
     @keyframes floatLibrarian {
       0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
       50% { transform: translateY(-8px) rotate(1.5deg); }
     }
+    @keyframes hopLibrarian {
+      0%, 100% { transform: translateY(0) scale(1); }
+      45% { transform: translateY(-18px) scale(1.06); }
+    }
     .bubble {
-      pointer-events: auto; max-width: 240px;
+      pointer-events: auto; max-width: 260px;
       background: #FFFFFF; border: 2px solid #D9CEFF; border-radius: 16px 16px 16px 4px;
       padding: 8px 12px; font-size: 0.8rem; font-weight: 700; color: #4A3E7A;
       box-shadow: 0 6px 16px rgba(143, 124, 232, 0.16);
     }
-    .dock-btn {
-      pointer-events: auto; position: fixed; bottom: 14px; right: 14px; z-index: 45;
-      background: #fff; border: 2px solid var(--line); font-size: 0.78rem;
-    }
+    .dock-btn { pointer-events: auto; position: fixed; bottom: 14px; right: 14px; z-index: 45; background: #fff; border: 2px solid var(--line); font-size: 0.78rem; }
 
-    /* ズームモーダル */
     .modal { position: fixed; inset: 0; background: rgba(26, 20, 28, 0.88); display: none; align-items: center; justify-content: center; flex-direction: column; z-index: 100; padding: 14px; }
     .modal.open { display: flex; }
     .modal img { max-width: 95%; max-height: 78dvh; border-radius: 12px; transition: transform 0.2s; }
@@ -142,17 +126,21 @@
       <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
         <select id="deckSelect" onchange="selectDeck(this.value)"></select>
         <button class="btn-soft" onclick="addDeck()">＋単語帳</button>
+        <label style="font-size:0.84rem; font-weight:700;"><input type="checkbox" id="crossTagMode" onchange="toggleCrossTagMode()"> 全単語帳タグ横断</label>
+        <select id="studyTagSelect" class="hidden" onchange="rebuildQueue()">
+          <option value="">タグを選択</option>
+        </select>
       </div>
       <span id="deckCount" style="font-size:0.85rem; color:var(--muted); font-weight:700;">0 / 0</span>
     </div>
 
-    <!-- 暗記タブ -->
     <section id="tab-study" style="display:flex; flex-direction:column; gap:12px;">
       <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; justify-content:space-between;">
-        <div style="display:flex; gap:8px; align-items:center;">
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
           <span id="progressLabel" class="badge">0 / 0</span>
           <label style="font-size:0.85rem; font-weight:700;"><input type="checkbox" id="onlyWeak" onchange="rebuildQueue()"> 未習得のみ</label>
           <button class="btn-soft" onclick="shuffleQueue()">シャッフル</button>
+          <button id="quickReviewBtn" class="btn-tab" onclick="toggleQuickReviewTag()">★ 直前タグ</button>
         </div>
         <button class="btn-soft" onclick="revealAllCloze()">穴をすべて開く</button>
       </div>
@@ -171,9 +159,13 @@
       </div>
     </section>
 
-    <!-- 編集タブ -->
     <section id="tab-edit" class="hidden">
       <div class="box">
+        <div style="display:flex; gap:8px; align-items:center; margin-bottom:10px; flex-wrap:wrap;">
+          <input type="text" id="adminTitleInput" placeholder="管理名（編集用・暗記画面には非表示。例: 鑑別_図3）" style="flex:1; min-width:220px;">
+          <span id="editingBadge" class="badge hidden">編集中</span>
+        </div>
+        <input type="text" id="cardTagsInput" placeholder="タグ（空白・読点区切り。例: 直前見直し 鑑別）" style="width:100%; margin-bottom:10px;">
         <div class="grid2">
           <div>
             <div style="font-weight:800; margin-bottom:6px;">おもて（画像のみ・長文OK / Ctrl+Vで画像貼付）</div>
@@ -193,7 +185,6 @@
               <span id="frontImgInfo" style="font-size:0.78rem; color:var(--muted);"></span>
             </div>
           </div>
-
           <div>
             <div style="font-weight:800; margin-bottom:6px;">うら（解説・装飾OK）</div>
             <div class="toolbar">
@@ -219,16 +210,22 @@
       </div>
 
       <div class="box" style="margin-top:12px;">
-        <div style="font-weight:800; margin-bottom:8px;">登録済みカード</div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+          <div style="font-weight:800;">登録済みカード <span id="listCount" class="badge">0件</span></div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+            <input type="text" id="listQuery" placeholder="管理名・本文を検索" oninput="renderList()" style="width:180px;">
+            <select id="listTagFilter" onchange="renderList()"><option value="">全タグ</option></select>
+            <button type="button" class="btn-tab" onclick="clearListFilter()">解除</button>
+          </div>
+        </div>
         <div id="cardList" style="display:flex; flex-direction:column; gap:8px;"></div>
       </div>
     </section>
 
-    <!-- GAS同期タブ -->
     <section id="tab-sync" class="hidden">
       <div class="box" style="display:flex; flex-direction:column; gap:10px;">
         <div style="font-weight:800;">Google Apps Script ウェブアプリURL</div>
-        <input type="text" id="gasUrlInput" placeholder="https://script.google.com/macros/s/AKfycbxML0vtrJ2HYjhJNUcRcjF3uhhdx6joXiZN8Mcqbu72Fu3YvEQKVVcvMXjdLfbqqL_X/exec" />
+        <input type="text" id="gasUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button class="btn-main" onclick="saveGasUrl()">URLを保存して接続</button>
           <button class="btn-soft" onclick="pullFromGas()">Driveから読み込み</button>
@@ -238,62 +235,37 @@
     </section>
   </main>
 
-  <!-- 星の司書さんマスコット -->
   <div id="librarianWrap" class="librarian-wrap">
-    <button class="librarian-btn" onclick="petLibrarian()" title="星の司書さん">
-<!-- かわいい2頭身・星の司書さんSVG -->
-<svg width="92" height="96" viewBox="0 0 100 105" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <!-- 後ろのふわふわケープ＆小さな翼 -->
-  <path d="M26 66C16 64 14 74 22 78C26 80 32 76 34 72" fill="#E5DEFF" stroke="#8F7CE8" stroke-width="2.2" stroke-linecap="round"/>
-  <path d="M74 66C84 64 86 74 78 78C74 80 68 76 66 72" fill="#E5DEFF" stroke="#8F7CE8" stroke-width="2.2" stroke-linecap="round"/>
-
-  <!-- ちいさな体とちょこんとした手足 -->
-  <path d="M35 64C32 76 33 86 38 88C41 89 44 86 45 83H55C56 86 59 89 62 88C67 86 68 76 65 64" fill="#FFFFFF" stroke="#8F7CE8" stroke-width="2.4" stroke-linejoin="round"/>
-  <!-- 胸元のパステルリボン -->
-  <path d="M44 66L50 70L56 66L54 73L50 70L46 73L44 66Z" fill="#FF8FAB"/>
-
-  <!-- ぷっくり大きな頭 -->
-  <ellipse cx="50" cy="43" rx="28" ry="24" fill="#FFFDF9" stroke="#8F7CE8" stroke-width="2.5"/>
-
-  <!-- ふわふわ前髪とパステルヘア -->
-  <path d="M22 41C22 24 34 17 50 17C66 17 78 24 78 41C73 34 67 31 61 35C57 29 52 29 50 35C46 29 40 29 36 35C31 31 26 34 22 41Z" fill="#DCD2FF" stroke="#8F7CE8" stroke-width="2.4" stroke-linejoin="round"/>
-
-  <!-- 頭上のキラキラ四芒星飾り -->
-  <path d="M68 11L70.5 17.5L77 20L70.5 22.5L68 29L65.5 22.5L59 20L65.5 17.5L68 11Z" fill="#FFE066" stroke="#F4A261" stroke-width="1.5" stroke-linejoin="round"/>
-
-  <!-- ウルウル大きな瞳（通常時） -->
-  <g id="eyeNormal">
-    <ellipse cx="38" cy="44" rx="4.8" ry="5.5" fill="#4A3E7A"/>
-    <circle cx="36.5" cy="42" r="2" fill="#FFFFFF"/>
-    <circle cx="39.5" cy="46" r="1" fill="#FFFFFF"/>
-
-    <ellipse cx="62" cy="44" rx="4.8" ry="5.5" fill="#4A3E7A"/>
-    <circle cx="60.5" cy="42" r="2" fill="#FFFFFF"/>
-    <circle cx="63.5" cy="46" r="1" fill="#FFFFFF"/>
-  </g>
-
-  <!-- 大きめ丸眼鏡（フレーム細めで顔を隠さない） -->
-  <circle cx="38" cy="44" r="9.5" stroke="#FF8FAB" stroke-width="2" fill="rgba(255,255,255,0.18)"/>
-  <circle cx="62" cy="44" r="9.5" stroke="#FF8FAB" stroke-width="2" fill="rgba(255,255,255,0.18)"/>
-  <path d="M47.5 44Q50 42.5 52.5 44" stroke="#FF8FAB" stroke-width="2" stroke-linecap="round"/>
-
-  <!-- ぷっくりピンクのほっぺ -->
-  <ellipse cx="29" cy="51" rx="4.5" ry="2.6" fill="#FFB3C6" opacity="0.85"/>
-  <ellipse cx="71" cy="51" rx="4.5" ry="2.6" fill="#FFB3C6" opacity="0.85"/>
-
-  <!-- ちいさな猫口（ω） -->
-  <path d="M45 52Q47.5 55 50 52Q52.5 55 55 52" stroke="#E45B82" stroke-width="2.2" stroke-linecap="round" fill="none"/>
-
-  <!-- ちょこんと添えた小さな手 -->
-  <ellipse cx="33" cy="70" rx="4.5" ry="3.5" fill="#FFFDF9" stroke="#8F7CE8" stroke-width="2"/>
-  <ellipse cx="67" cy="70" rx="4.5" ry="3.5" fill="#FFFDF9" stroke="#8F7CE8" stroke-width="2"/>
-</svg>    </button>
-    <div id="librarianBubble" class="bubble">✦ 星書房へようこそ。図版も長文も一緒に整理しましょう。</div>
+    <button id="librarianBtn" class="librarian-btn" onclick="petLibrarian()" title="星の司書さん">
+      <svg width="88" height="92" viewBox="0 0 100 105" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M26 66C16 64 14 74 22 78C26 80 32 76 34 72" fill="#E5DEFF" stroke="#8F7CE8" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M74 66C84 64 86 74 78 78C74 80 68 76 66 72" fill="#E5DEFF" stroke="#8F7CE8" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M35 64C32 76 33 86 38 88C41 89 44 86 45 83H55C56 86 59 89 62 88C67 86 68 76 65 64" fill="#FFFFFF" stroke="#8F7CE8" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M44 66L50 70L56 66L54 73L50 70L46 73L44 66Z" fill="#FF8FAB"/>
+        <ellipse cx="50" cy="43" rx="28" ry="24" fill="#FFFDF9" stroke="#8F7CE8" stroke-width="2.5"/>
+        <path d="M22 41C22 24 34 17 50 17C66 17 78 24 78 41C73 34 67 31 61 35C57 29 52 29 50 35C46 29 40 29 36 35C31 31 26 34 22 41Z" fill="#DCD2FF" stroke="#8F7CE8" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M68 11L70.5 17.5L77 20L70.5 22.5L68 29L65.5 22.5L59 20L65.5 17.5L68 11Z" fill="#FFE066" stroke="#F4A261" stroke-width="1.5" stroke-linejoin="round"/>
+        <g id="eyeNormal">
+          <ellipse cx="38" cy="44" rx="4.8" ry="5.5" fill="#4A3E7A"/><circle cx="36.5" cy="42" r="2" fill="#FFFFFF"/><circle cx="39.5" cy="46" r="1" fill="#FFFFFF"/>
+          <ellipse cx="62" cy="44" rx="4.8" ry="5.5" fill="#4A3E7A"/><circle cx="60.5" cy="42" r="2" fill="#FFFFFF"/><circle cx="63.5" cy="46" r="1" fill="#FFFFFF"/>
+        </g>
+        <g id="eyeHappy" style="display:none;">
+          <path d="M33 45L38 41L43 45" stroke="#4A3E7A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M57 45L62 41L67 45" stroke="#4A3E7A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <circle cx="38" cy="44" r="9.5" stroke="#FF8FAB" stroke-width="2" fill="rgba(255,255,255,0.18)"/>
+        <circle cx="62" cy="44" r="9.5" stroke="#FF8FAB" stroke-width="2" fill="rgba(255,255,255,0.18)"/>
+        <path d="M47.5 44Q50 42.5 52.5 44" stroke="#FF8FAB" stroke-width="2" stroke-linecap="round"/>
+        <ellipse cx="29" cy="51" rx="4.5" ry="2.6" fill="#FFB3C6" opacity="0.85"/>
+        <ellipse cx="71" cy="51" rx="4.5" ry="2.6" fill="#FFB3C6" opacity="0.85"/>
+        <path d="M45 52Q47.5 55 50 52Q52.5 55 55 52" stroke="#E45B82" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+      </svg>
+    </button>
+    <div id="librarianBubble" class="bubble">✦ 星書房へようこそ。管理名とタグで直前復習もできます。</div>
   </div>
   <button class="dock-btn" onclick="toggleDock()">おやすみ</button>
 
-  <!-- 画像拡大モーダル -->
-  <div id="zoomModal" class="modal" onclick="closeZoom(event)">
+  <div id="zoomModal" class="modal" onclick="closeZoom()">
     <img id="zoomImg" src="" alt="拡大図版" onclick="event.stopPropagation()" />
     <div style="display:flex; gap:8px; margin-top:12px;">
       <button class="btn-soft" onclick="zoomBy(0.35)">＋</button>
@@ -301,272 +273,279 @@
       <button class="btn-main" onclick="closeZoom()">閉じる</button>
     </div>
   </div>
-
   <div id="toast" class="toast"></div>
 
   <script>
-    const DATA_KEY = 'star_library_anki_v1';
-    const GAS_KEY = 'star_library_gas_url_v1';
+    const DATA_KEY = 'star_library_anki_v1', GAS_KEY = 'star_library_gas_url_v1';
     const ALLOWED_TAGS = new Set(['B','STRONG','U','S','STRIKE','SUP','SUB','BR','P','DIV','UL','OL','LI','SPAN']);
-
-    let state = {
-      activeDeckId: 'd1',
-      decks: [{ id: 'd1', name: '基本デッキ', cards: [] }]
-    };
+    let state = { activeDeckId: 'd1', decks: [{ id: 'd1', name: '基本デッキ', cards: [] }] };
     let draft = { id: null, frontImg: '', backImg: '' };
     let queue = [], idx = 0, flipped = false, zoomScale = 1, idleTimer = null;
 
-    function toast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg; t.classList.add('show');
-      clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 2100);
-    }
-    function say(msg) {
+    const escapeHtml = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+    const parseTags = raw => [...new Set(String(raw || '').split(/[\s,、]+/).map(x => x.replace(/^#/, '').trim()).filter(Boolean))];
+    function toast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 2000); }
+    function say(msg, happy = false) {
       document.getElementById('librarianBubble').textContent = msg;
-      resetIdleTimer();
-    }
-    function resetIdleTimer() {
+      const btn = document.getElementById('librarianBtn');
+      document.getElementById('eyeNormal').style.display = happy ? 'none' : '';
+      document.getElementById('eyeHappy').style.display = happy ? '' : 'none';
+      btn.classList.remove('happy'); void btn.offsetWidth; if (happy) btn.classList.add('happy');
       clearTimeout(idleTimer);
       idleTimer = setTimeout(() => {
+        document.getElementById('eyeNormal').style.display = '';
+        document.getElementById('eyeHappy').style.display = 'none';
         document.getElementById('librarianBubble').textContent = 'zZz…（次の1枚、いつでもどうぞ…）';
       }, 45000);
     }
-    function toggleDock() {
-      document.getElementById('librarianWrap').classList.toggle('docked');
-    }
-    function petLibrarian() {
-      const lines = [
-        '✦ 眼鏡を直しました。細かい所見も見逃しません。',
-        '選択範囲を「選択を穴埋め」で下線マスクにできますよ。',
-        '図版はGoogle Driveへ逃がすので、長文デッキも軽快です。'
-      ];
-      say(lines[Math.floor(Math.random() * lines.length)]);
-    }
+    function toggleDock() { document.getElementById('librarianWrap').classList.toggle('docked'); }
+    function petLibrarian() { say('✦ 眼鏡を直しました。うら面が空でも表の穴を開けますよ。', true); }
 
     function loadLocal() {
-      try {
-        const raw = localStorage.getItem(DATA_KEY);
-        if (raw) state = JSON.parse(raw);
-      } catch {}
+      try { const raw = localStorage.getItem(DATA_KEY); if (raw) state = JSON.parse(raw); } catch {}
       const url = localStorage.getItem(GAS_KEY) || '';
       document.getElementById('gasUrlInput').value = url;
       updateBadge(Boolean(url));
     }
-    function saveLocal() {
-      localStorage.setItem(DATA_KEY, JSON.stringify(state));
-    }
-    function updateBadge(connected) {
-      const b = document.getElementById('syncBadge');
-      b.textContent = connected ? 'GAS連携中' : 'ローカル保存';
-      b.classList.toggle('ok', connected);
-    }
+    function saveLocal() { localStorage.setItem(DATA_KEY, JSON.stringify(state)); }
+    function updateBadge(ok) { const b = document.getElementById('syncBadge'); b.textContent = ok ? 'GAS連携中' : 'ローカル保存'; b.classList.toggle('ok', ok); }
 
     function sanitizeHtml(html) {
-      const div = document.createElement('div');
-      div.innerHTML = html;
-      const walk = (node) => {
-        [...node.childNodes].forEach(child => {
-          if (child.nodeType === 1) {
-            if (!ALLOWED_TAGS.has(child.tagName)) {
-              while (child.firstChild) node.insertBefore(child.firstChild, child);
-              node.removeChild(child);
-              return;
-            }
-            const cls = child.getAttribute('class') || '';
-            [...child.attributes].forEach(a => child.removeAttribute(a.name));
-            const safeCls = cls.split(/\s+/).filter(c => ['hl-red','hl-mark','cloze'].includes(c));
-            if (safeCls.length) child.setAttribute('class', safeCls.join(' '));
-            walk(child);
-          }
-        });
-      };
-      walk(div);
+      const div = document.createElement('div'); div.innerHTML = html;
+      const walk = node => [...node.childNodes].forEach(ch => {
+        if (ch.nodeType === 1) {
+          if (!ALLOWED_TAGS.has(ch.tagName)) { while (ch.firstChild) node.insertBefore(ch.firstChild, ch); node.removeChild(ch); return; }
+          const cls = ch.getAttribute('class') || '';
+          [...ch.attributes].forEach(a => ch.removeAttribute(a.name));
+          const safe = cls.split(/\s+/).filter(c => ['hl-red','hl-mark','cloze'].includes(c));
+          if (safe.length) ch.setAttribute('class', safe.join(' '));
+          walk(ch);
+        }
+      });
       return div.innerHTML;
     }
-
-    function fmt(side, cmd) {
-      document.getElementById(side + 'Editor').focus();
-      document.execCommand(cmd, false, null);
-    }
+    function fmt(side, cmd) { document.getElementById(side + 'Editor').focus(); document.execCommand(cmd, false, null); }
     function wrapColor(side, kind) {
-      const ed = document.getElementById(side + 'Editor');
-      ed.focus();
+      const ed = document.getElementById(side + 'Editor'); ed.focus();
       const sel = window.getSelection();
       if (!sel || !sel.rangeCount || sel.isCollapsed) return toast('先に文字を選択してください');
-      const range = sel.getRangeAt(0);
-      const span = document.createElement('span');
-      span.className = kind === 'red' ? 'hl-red' : 'hl-mark';
-      range.surroundContents(span);
+      const span = document.createElement('span'); span.className = kind === 'red' ? 'hl-red' : 'hl-mark';
+      sel.getRangeAt(0).surroundContents(span);
     }
     function makeCloze(side) {
-      const ed = document.getElementById(side + 'Editor');
-      ed.focus();
+      const ed = document.getElementById(side + 'Editor'); ed.focus();
       const sel = window.getSelection();
       if (!sel || !sel.rangeCount || sel.isCollapsed) return toast('穴埋めにしたい範囲を選択してください');
-      const range = sel.getRangeAt(0);
-      const span = document.createElement('span');
-      span.className = 'cloze';
-      range.surroundContents(span);
-      say('穴埋めマスクを付与しました。暗記画面でタップして開けます。');
+      const span = document.createElement('span'); span.className = 'cloze';
+      sel.getRangeAt(0).surroundContents(span);
     }
 
     async function compressToWebp(file) {
       return new Promise(res => {
-        const reader = new FileReader();
-        reader.onload = e => {
+        const r = new FileReader();
+        r.onload = e => {
           const img = new Image();
           img.onload = () => {
-            const max = 1280;
-            let w = img.width, h = img.height;
-            if (w > max || h > max) {
-              if (w > h) { h = Math.round(h * max / w); w = max; }
-              else { w = Math.round(w * max / h); h = max; }
-            }
-            const c = document.createElement('canvas');
-            c.width = w; c.height = h;
+            const max = 1280; let w = img.width, h = img.height;
+            if (w > max || h > max) { if (w > h) { h = Math.round(h * max / w); w = max; } else { w = Math.round(w * max / h); h = max; } }
+            const c = document.createElement('canvas'); c.width = w; c.height = h;
             c.getContext('2d').drawImage(img, 0, 0, w, h);
-            res({ dataUrl: c.toDataURL('image/webp', 0.82), base64: c.toDataURL('image/webp', 0.82).split(',')[1] });
+            const dataUrl = c.toDataURL('image/webp', 0.82);
+            res({ dataUrl, base64: dataUrl.split(',')[1] });
           };
           img.src = e.target.result;
         };
-        reader.readAsDataURL(file);
+        r.readAsDataURL(file);
       });
     }
-
     async function storeImage(side, file) {
       const { dataUrl, base64 } = await compressToWebp(file);
-      const gasUrl = (localStorage.getItem(GAS_KEY) || '').trim();
       let finalUrl = dataUrl;
+      const gasUrl = (localStorage.getItem(GAS_KEY) || '').trim();
       if (gasUrl) {
         try {
-          toast('Driveへ画像をアップロード中...');
-          const r = await fetch(gasUrl, {
-            method: 'POST',
-            body: JSON.stringify({ action: 'uploadImage', base64, mimeType: 'image/webp', fileName: side + '_' + Date.now() })
-          });
-          const j = await r.json();
-          if (j.ok && j.url) finalUrl = j.url;
+          toast('Driveへ画像を送信中...');
+          const res = await fetch(gasUrl, { method: 'POST', body: JSON.stringify({ action: 'uploadImage', base64, mimeType: 'image/webp', fileName: side + '_' + Date.now() }) });
+          const j = await res.json(); if (j.ok && j.url) finalUrl = j.url;
         } catch { toast('Drive送信に失敗したため一時保持します'); }
       }
       draft[side + 'Img'] = finalUrl;
       document.getElementById(side + 'ImgInfo').textContent = '画像セット済み';
     }
-    function onPaste(e, side) {
-      const items = e.clipboardData?.items || [];
-      for (const it of items) {
-        if (it.type.startsWith('image/')) { e.preventDefault(); storeImage(side, it.getAsFile()); break; }
-      }
-    }
+    function onPaste(e, side) { for (const it of (e.clipboardData?.items || [])) if (it.type.startsWith('image/')) { e.preventDefault(); storeImage(side, it.getAsFile()); break; } }
     function onFile(e, side) { if (e.target.files[0]) storeImage(side, e.target.files[0]); }
 
     function deck() { return state.decks.find(d => d.id === state.activeDeckId) || state.decks[0]; }
-    function addDeck() {
-      const name = prompt('単語帳名');
-      if (!name) return;
-      const d = { id: 'd_' + Date.now(), name: name.trim(), cards: [] };
-      state.decks.push(d); state.activeDeckId = d.id;
-      saveLocal(); renderDecks(); rebuildQueue(); renderList();
+    function allCardsWithDeck() {
+      const out = [];
+      state.decks.forEach(d => d.cards.forEach(c => out.push({ card: c, deckId: d.id, deckName: d.name })));
+      return out;
     }
+    function syncAllTagSelects() {
+      const tags = [...new Set(allCardsWithDeck().flatMap(x => x.card.tags || []))].sort((a, b) => a.localeCompare(b, 'ja'));
+      const studySel = document.getElementById('studyTagSelect');
+      const prevS = studySel.value;
+      studySel.innerHTML = '<option value="">全タグ</option>' + tags.map(t => `<option value="${escapeHtml(t)}">#${escapeHtml(t)}</option>`).join('');
+      studySel.value = tags.includes(prevS) ? prevS : '';
+
+      const listSel = document.getElementById('listTagFilter');
+      const prevL = listSel.value;
+      const deckTags = [...new Set((deck().cards || []).flatMap(c => c.tags || []))].sort((a, b) => a.localeCompare(b, 'ja'));
+      listSel.innerHTML = '<option value="">全タグ</option>' + deckTags.map(t => `<option value="${escapeHtml(t)}">#${escapeHtml(t)}</option>`).join('');
+      listSel.value = deckTags.includes(prevL) ? prevL : '';
+    }
+    function addDeck() { const name = prompt('単語帳名'); if (!name) return; const d = { id: 'd_' + Date.now(), name: name.trim(), cards: [] }; state.decks.push(d); state.activeDeckId = d.id; saveLocal(); renderDecks(); rebuildQueue(); renderList(); }
     function selectDeck(id) { state.activeDeckId = id; saveLocal(); rebuildQueue(); renderList(); }
     function renderDecks() {
       const sel = document.getElementById('deckSelect');
-      sel.innerHTML = state.decks.map(d => `<option value="${d.id}" ${d.id===state.activeDeckId?'selected':''}>${d.name} (${d.cards.length})</option>`).join('');
+      sel.innerHTML = state.decks.map(d => `<option value="${d.id}" ${d.id===state.activeDeckId?'selected':''}>${escapeHtml(d.name)} (${d.cards.length})</option>`).join('');
       const d = deck();
       document.getElementById('deckCount').textContent = `習得 ${d.cards.filter(c=>c.done).length} / ${d.cards.length}`;
+      syncAllTagSelects();
     }
 
     function saveCard() {
-      const frontHtml = sanitizeHtml(document.getElementById('frontEditor').innerHTML);
-      const backHtml = sanitizeHtml(document.getElementById('backEditor').innerHTML);
-      if (!frontHtml.trim() && !draft.frontImg && !backHtml.trim() && !draft.backImg) return toast('内容を入力してください');
+      const adminTitle = document.getElementById('adminTitleInput').value.trim();
+      const tags = parseTags(document.getElementById('cardTagsInput').value);
+      const frontHtml = sanitizeHtml(frontEditor.innerHTML);
+      const backHtml = sanitizeHtml(backEditor.innerHTML);
+      if (!adminTitle && !frontHtml.trim() && !draft.frontImg && !backHtml.trim() && !draft.backImg) return toast('内容または管理名を入力してください');
       const d = deck();
       if (draft.id) {
         const c = d.cards.find(x => x.id === draft.id);
-        if (c) Object.assign(c, { frontHtml, backHtml, frontImg: draft.frontImg, backImg: draft.backImg });
+        if (c) Object.assign(c, { adminTitle, tags, frontHtml, backHtml, frontImg: draft.frontImg, backImg: draft.backImg });
       } else {
-        d.cards.unshift({ id: 'c_' + Date.now(), frontHtml, backHtml, frontImg: draft.frontImg, backImg: draft.backImg, done: false });
+        d.cards.unshift({ id: 'c_' + Date.now(), adminTitle, tags, frontHtml, backHtml, frontImg: draft.frontImg, backImg: draft.backImg, done: false });
       }
-      clearEditor(); saveLocal(); renderDecks(); rebuildQueue(); renderList();
-      toast('保存しました'); say('カードを登録しました。復習のタイミングもバッチリです。');
+      clearEditor(); saveLocal(); renderDecks(); rebuildQueue(); renderList(); toast('保存しました');
     }
     function clearEditor() {
       draft = { id: null, frontImg: '', backImg: '' };
-      frontEditor.innerHTML = ''; backEditor.innerHTML = '';
-      frontImgInfo.textContent = ''; backImgInfo.textContent = '';
+      adminTitleInput.value = ''; cardTagsInput.value = ''; editingBadge.classList.add('hidden');
+      frontEditor.innerHTML = ''; backEditor.innerHTML = ''; frontImgInfo.textContent = ''; backImgInfo.textContent = '';
+    }
+    function clearListFilter() { listQuery.value = ''; listTagFilter.value = ''; renderList(); }
+    function duplicateCard(id) {
+      const d = deck(); const src = d.cards.find(x => x.id === id); if (!src) return;
+      const base = (src.adminTitle || '').trim();
+      const copy = { ...src, id: 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2,6), adminTitle: base ? `${base}（コピー）` : '無題カード（コピー）', tags: [...(src.tags || [])], done: false };
+      d.cards.splice(d.cards.findIndex(x => x.id === id) + 1, 0, copy);
+      saveLocal(); renderDecks(); rebuildQueue(); renderList(); toast('複製しました');
     }
     function renderList() {
+      syncAllTagSelects();
       const d = deck();
-      cardList.innerHTML = d.cards.map(c => `
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; border:1px solid var(--line); padding:8px 12px; border-radius:12px;">
-          <div style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:0.88rem;">${c.frontImg ? '🖼 ' : ''}${(c.frontHtml||'').replace(/<[^>]+>/g,'') || '(画像のみ)'}</div>
+      const q = (listQuery.value || '').trim().toLowerCase();
+      const tagFilter = listTagFilter.value || '';
+      const rows = d.cards.map((c, i) => ({ c, i })).filter(({ c }) => {
+        const tags = c.tags || [];
+        if (tagFilter && !tags.includes(tagFilter)) return false;
+        if (!q) return true;
+        const plain = (c.frontHtml || '').replace(/<[^>]+>/g, ' ').toLowerCase();
+        return (c.adminTitle || '').toLowerCase().includes(q) || plain.includes(q) || tags.some(t => t.toLowerCase().includes(q));
+      });
+      listCount.textContent = `${rows.length} / ${d.cards.length}件`;
+      if (!rows.length) { cardList.innerHTML = '<div style="color:var(--muted); font-size:0.86rem; padding:10px;">条件に一致するカードがありません</div>'; return; }
+      cardList.innerHTML = rows.map(({ c, i }) => {
+        const plain = (c.frontHtml || '').replace(/<[^>]+>/g, '').trim();
+        const title = (c.adminTitle || '').trim() || plain || (c.frontImg ? '画像のみのカード' : '無題カード');
+        const tagsHtml = (c.tags || []).map(t => `<span class="badge" style="font-size:0.7rem;">#${escapeHtml(t)}</span>`).join(' ');
+        return `<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; border:1px solid var(--line); padding:8px 12px; border-radius:12px;">
+          <div style="min-width:0; flex:1;">
+            <div style="font-weight:700; font-size:0.9rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">#${i+1} ${c.frontImg?'🖼 ':''}${escapeHtml(title)}</div>
+            ${tagsHtml ? `<div style="display:flex; gap:4px; flex-wrap:wrap; margin-top:4px;">${tagsHtml}</div>` : ''}
+          </div>
           <div style="display:flex; gap:6px; flex-shrink:0;">
             <button class="btn-soft" onclick="editCard('${c.id}')">編集</button>
+            <button class="btn-tab" onclick="duplicateCard('${c.id}')">複製</button>
             <button class="btn-del" onclick="delCard('${c.id}')">削除</button>
           </div>
-        </div>
-      `).join('');
+        </div>`;
+      }).join('');
     }
     function editCard(id) {
-      const c = deck().cards.find(x => x.id === id);
-      if (!c) return;
+      const c = deck().cards.find(x => x.id === id); if (!c) return;
       draft = { id: c.id, frontImg: c.frontImg || '', backImg: c.backImg || '' };
+      adminTitleInput.value = c.adminTitle || ''; cardTagsInput.value = (c.tags || []).join(' '); editingBadge.classList.remove('hidden');
       frontEditor.innerHTML = c.frontHtml || ''; backEditor.innerHTML = c.backHtml || '';
-      frontImgInfo.textContent = draft.frontImg ? '画像セット済み' : '';
-      backImgInfo.textContent = draft.backImg ? '画像セット済み' : '';
-      switchTab('edit');
+      frontImgInfo.textContent = draft.frontImg ? '画像セット済み' : ''; backImgInfo.textContent = draft.backImg ? '画像セット済み' : '';
+      switchTab('edit'); adminTitleInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
-    function delCard(id) {
-      const d = deck(); d.cards = d.cards.filter(x => x.id !== id);
-      saveLocal(); renderDecks(); rebuildQueue(); renderList();
+    function delCard(id) { const d = deck(); d.cards = d.cards.filter(x => x.id !== id); saveLocal(); renderDecks(); rebuildQueue(); renderList(); }
+
+    function toggleCrossTagMode() {
+      const on = crossTagMode.checked;
+      studyTagSelect.classList.toggle('hidden', !on);
+      deckSelect.disabled = on;
+      rebuildQueue();
+    }
+    function rebuildQueue() {
+      const onlyWeak = onlyWeakCheckbox().checked;
+      const cross = crossTagMode.checked;
+      const selectedTag = studyTagSelect.value;
+      const pool = cross ? allCardsWithDeck() : deck().cards.map(card => ({ card, deckId: deck().id, deckName: deck().name }));
+      queue = pool.filter(({ card }) => (!onlyWeak || !card.done) && (!cross || !selectedTag || (card.tags || []).includes(selectedTag)));
+      idx = 0; flipped = false; renderCard();
+    }
+    const onlyWeakCheckbox = () => document.getElementById('onlyWeak');
+    function shuffleQueue() { for (let i = queue.length - 1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [queue[i],queue[j]]=[queue[j],queue[i]]; } idx = 0; flipped = false; renderCard(); }
+    function currentEntry() { return queue.length ? queue[idx % queue.length] : null; }
+    function syncQuickReviewBtn() {
+      const cur = currentEntry();
+      const has = Boolean(cur && (cur.card.tags || []).includes('直前見直し'));
+      quickReviewBtn.classList.toggle('active', has);
+    }
+    function toggleQuickReviewTag() {
+      const cur = currentEntry(); if (!cur) return;
+      const tags = new Set(cur.card.tags || []);
+      if (tags.has('直前見直し')) tags.delete('直前見直し'); else tags.add('直前見直し');
+      cur.card.tags = [...tags];
+      saveLocal(); syncAllTagSelects(); syncQuickReviewBtn(); toast(tags.has('直前見直し') ? '★ 直前見直しを付与' : '直前見直しを解除');
     }
 
-    function rebuildQueue() {
-      const onlyWeak = document.getElementById('onlyWeak').checked;
-      queue = deck().cards.filter(c => !onlyWeak || !c.done);
-      idx = 0; flipped = false; renderCard();
-    }
-    function shuffleQueue() {
-      for (let i = queue.length - 1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [queue[i],queue[j]]=[queue[j],queue[i]]; }
-      idx = 0; flipped = false; renderCard();
-    }
     function renderCard() {
-      renderDecks();
+      renderDecks(); syncQuickReviewBtn();
       const shell = document.getElementById('cardShell');
       const body = document.getElementById('cardBody');
-      if (!queue.length) {
+      const flipBtn = document.querySelector('#flipBar button');
+      const cur = currentEntry();
+      if (!cur) {
         progressLabel.textContent = '0 / 0';
         body.innerHTML = '<div style="text-align:center; color:var(--muted); padding:28px;">表示するカードがありません</div>';
         flipBar.classList.add('hidden'); gradeBar.classList.add('hidden'); return;
       }
-      const c = queue[idx % queue.length];
+      const c = cur.card;
       progressLabel.textContent = `${(idx % queue.length)+1} / ${queue.length}`;
       shell.classList.toggle('back', flipped);
-      cardSide.textContent = flipped ? 'うら' : 'おもて';
+      cardSide.textContent = `${flipped ? 'うら' : 'おもて'}${crossTagMode.checked ? ` [${cur.deckName}]` : ''}`;
       cardStatus.textContent = c.done ? '習得済み' : '未習得';
-      const html = flipped ? c.backHtml : c.frontHtml;
-      const img = flipped ? c.backImg : c.frontImg;
-      const plain = (html || '').replace(/<[^>]+>/g,'').trim();
-      body.className = 'card-body' + (img && !plain ? ' img-only' : '');
-      body.innerHTML = `${img ? `<img src="${img}" onclick="openZoom(event,'${img}')">` : ''}${html || ''}`;
+      const html = flipped ? (c.backHtml || '') : (c.frontHtml || '');
+      const img = flipped ? (c.backImg || '') : (c.frontImg || '');
+      const plain = html.replace(/<[^>]+>/g,'').trim();
+      if (flipped && !plain && !img) {
+        body.className = 'card-body';
+        body.innerHTML = `<div style="text-align:center; color:var(--muted); padding:24px;">うら面は空欄です。<br><button class="btn-soft" style="margin-top:12px;" onclick="event.stopPropagation(); flipCard();">おもて面へ戻る</button></div>`;
+      } else {
+        body.className = 'card-body' + (img && !plain ? ' img-only' : '');
+        body.innerHTML = `${img ? `<img src="${img}" onclick="openZoom(event,'${img}')">` : ''}${html}`;
+      }
       body.scrollTop = 0;
-      flipBar.classList.toggle('hidden', flipped);
+      flipBar.classList.remove('hidden');
+      flipBtn.textContent = flipped ? 'おもて面に戻る' : '答えを見る';
       gradeBar.classList.toggle('hidden', !flipped);
     }
     function onCardTap(e) {
       if (e.target.classList.contains('cloze')) { e.target.classList.toggle('revealed'); return; }
-      if (e.target.tagName === 'IMG') return;
-      if (!flipped) flipCard();
+      if (['IMG','BUTTON'].includes(e.target.tagName)) return;
+      flipCard();
     }
     function revealAllCloze() { document.querySelectorAll('#cardBody .cloze').forEach(el => el.classList.add('revealed')); }
-    function flipCard() { flipped = true; renderCard(); }
+    function flipCard() { if (!queue.length) return; flipped = !flipped; renderCard(); }
     function grade(ok) {
-      const cur = queue[idx % queue.length];
-      const real = deck().cards.find(x => x.id === cur.id);
-      if (real) real.done = ok;
-      saveLocal();
-      say(ok ? '✦ 素晴らしい。定着が進んでいます。' : '焦らなくて大丈夫。次で取り返しましょう。');
-      if (document.getElementById('onlyWeak').checked && ok) queue.splice(idx % queue.length, 1);
-      else idx++;
+      const cur = currentEntry(); if (!cur) return;
+      cur.card.done = ok; saveLocal();
+      say(ok ? '✦ 素晴らしい。定着が進んでいます。' : '焦らなくて大丈夫。次で取り返しましょう。', ok);
+      if (onlyWeakCheckbox().checked && ok) queue.splice(idx % queue.length, 1); else idx++;
       flipped = false; renderCard();
     }
 
@@ -574,32 +553,23 @@
     function zoomBy(d) { zoomScale = Math.min(3.5, Math.max(0.7, zoomScale + d)); zoomImg.style.transform = `scale(${zoomScale})`; }
     function closeZoom() { zoomModal.classList.remove('open'); }
 
-    function saveGasUrl() {
-      const url = gasUrlInput.value.trim();
-      localStorage.setItem(GAS_KEY, url); updateBadge(Boolean(url));
-      toast('GAS URLを保存しました');
-    }
+    function saveGasUrl() { const url = gasUrlInput.value.trim(); localStorage.setItem(GAS_KEY, url); updateBadge(Boolean(url)); toast('GAS URLを保存しました'); }
     async function pushToGas() {
-      const url = (localStorage.getItem(GAS_KEY) || '').trim();
-      if (!url) return toast('先にGAS URLを入力してください');
+      const url = (localStorage.getItem(GAS_KEY) || '').trim(); if (!url) return toast('先にGAS URLを入力してください');
       const r = await fetch(url, { method: 'POST', body: JSON.stringify({ action: 'save', data: state }) });
-      const j = await r.json();
-      toast(j.ok ? 'Driveへ同期しました' : '同期エラー');
+      const j = await r.json(); toast(j.ok ? 'Driveへ同期しました' : '同期エラー');
     }
     async function pullFromGas() {
-      const url = (localStorage.getItem(GAS_KEY) || '').trim();
-      if (!url) return toast('先にGAS URLを入力してください');
-      const r = await fetch(url + '?action=load');
-      const j = await r.json();
+      const url = (localStorage.getItem(GAS_KEY) || '').trim(); if (!url) return toast('先にGAS URLを入力してください');
+      const r = await fetch(url + '?action=load'); const j = await r.json();
       if (j.ok && j.data) { state = j.data; saveLocal(); renderDecks(); rebuildQueue(); renderList(); toast('Driveから読み込みました'); }
     }
-
     function switchTab(name) {
       ['study','edit','sync'].forEach(t => document.getElementById('tab-' + t).classList.toggle('hidden', t !== name));
       document.querySelectorAll('.btn-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
     }
 
-    loadLocal(); renderDecks(); rebuildQueue(); renderList(); resetIdleTimer();
+    loadLocal(); renderDecks(); rebuildQueue(); renderList();
   </script>
 </body>
 </html>
