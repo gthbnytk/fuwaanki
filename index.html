@@ -26,7 +26,7 @@
       background: rgba(255, 249, 246, 0.92); backdrop-filter: blur(8px);
       border-bottom: 2px solid var(--line); padding: 10px 14px;
     }
-    .row { max-width: 1040px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .row { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .brand { font-weight: 800; color: #E45B82; display: flex; align-items: center; gap: 8px; }
     .badge { font-size: 0.74rem; padding: 3px 9px; border-radius: 999px; background: var(--lav-soft); color: var(--lav); font-weight: 700; }
     .badge.ok { background: var(--mint-soft); color: #197B58; }
@@ -40,9 +40,20 @@
     .btn-soft { background: var(--lav-soft); color: #5645B5; }
     .btn-del { background: #FFE3E3; color: #C93B3B; }
 
-    main { max-width: 1040px; width: 100%; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+    main { max-width: 1180px; width: 100%; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
     .box { background: var(--card); border: 2px solid var(--line); border-radius: var(--radius); padding: 16px; box-shadow: 0 8px 22px rgba(240, 98, 138, 0.08); }
     select, input[type="text"] { font-family: inherit; border: 2px solid var(--line); border-radius: 12px; padding: 8px 11px; background: #FFFDFC; color: var(--ink); }
+
+    .edit-layout { display: grid; grid-template-columns: 310px 1fr; gap: 14px; align-items: start; }
+    .sidebar-list { position: sticky; top: 70px; max-height: calc(100dvh - 140px); display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
+    .sidebar-scroll { overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding-right: 2px; }
+    .list-item { border: 1px solid var(--line); padding: 9px 11px; border-radius: 14px; background: #FFFDFC; display: flex; flex-direction: column; gap: 6px; }
+    .list-item.active { border-color: var(--pink); background: #FFF6F9; }
+    @media (max-width: 900px) {
+      .edit-layout { grid-template-columns: 1fr; }
+      .sidebar-list { position: static; max-height: 300px; }
+      .sidebar-list.collapsed .sidebar-scroll, .sidebar-list.collapsed .sidebar-filters { display: none; }
+    }
 
     .card-shell { border: 3px solid var(--pink-soft); border-radius: var(--radius); background: #fff; overflow: hidden; display: flex; flex-direction: column; min-height: 320px; max-height: 58dvh; }
     .card-shell.back { border-color: #D8CFFF; }
@@ -63,13 +74,15 @@
     }
     .cloze.revealed { color: var(--ink); background: #E9FFF5; border-bottom-color: var(--mint); }
     .editor-area {
-      min-height: 170px; max-height: 340px; overflow-y: auto;
+      min-height: 160px; max-height: 320px; overflow-y: auto;
       border: 2px solid var(--line); border-radius: 14px; padding: 12px;
       background: #FFFDFC; line-height: 1.8; outline: none;
     }
     .editor-area .cloze { color: #B5345C; background: #FFE6EE; }
     .toolbar { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 8px; }
     .toolbar button { padding: 5px 9px; font-size: 0.8rem; background: #FAF4F7; border: 1px solid var(--line); color: var(--ink); }
+    .img-preview { margin-top: 8px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .img-preview img { max-height: 110px; max-width: 100%; border-radius: 12px; border: 1px solid var(--line); }
     .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     @media (max-width: 780px) { .grid2 { grid-template-columns: 1fr; } }
 
@@ -85,19 +98,11 @@
       filter: drop-shadow(0 8px 12px rgba(143, 124, 232, 0.25));
     }
     .librarian-btn.happy { animation: hopLibrarian 0.65s ease; }
-    @keyframes floatLibrarian {
-      0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
-      50% { transform: translateY(-8px) rotate(1.5deg); }
-    }
-    @keyframes hopLibrarian {
-      0%, 100% { transform: translateY(0) scale(1); }
-      45% { transform: translateY(-18px) scale(1.06); }
-    }
+    @keyframes floatLibrarian { 0%, 100% { transform: translateY(0px) rotate(-1.5deg); } 50% { transform: translateY(-8px) rotate(1.5deg); } }
+    @keyframes hopLibrarian { 0%, 100% { transform: translateY(0) scale(1); } 45% { transform: translateY(-18px) scale(1.06); } }
     .bubble {
-      pointer-events: auto; max-width: 260px;
-      background: #FFFFFF; border: 2px solid #D9CEFF; border-radius: 16px 16px 16px 4px;
-      padding: 8px 12px; font-size: 0.8rem; font-weight: 700; color: #4A3E7A;
-      box-shadow: 0 6px 16px rgba(143, 124, 232, 0.16);
+      pointer-events: auto; max-width: 260px; background: #FFFFFF; border: 2px solid #D9CEFF;
+      border-radius: 16px 16px 16px 4px; padding: 8px 12px; font-size: 0.8rem; font-weight: 700; color: #4A3E7A;
     }
     .dock-btn { pointer-events: auto; position: fixed; bottom: 14px; right: 14px; z-index: 45; background: #fff; border: 2px solid var(--line); font-size: 0.78rem; }
 
@@ -127,9 +132,7 @@
         <select id="deckSelect" onchange="selectDeck(this.value)"></select>
         <button class="btn-soft" onclick="addDeck()">＋単語帳</button>
         <label style="font-size:0.84rem; font-weight:700;"><input type="checkbox" id="crossTagMode" onchange="toggleCrossTagMode()"> 全単語帳タグ横断</label>
-        <select id="studyTagSelect" class="hidden" onchange="rebuildQueue()">
-          <option value="">タグを選択</option>
-        </select>
+        <select id="studyTagSelect" class="hidden" onchange="rebuildQueue()"><option value="">全タグ</option></select>
       </div>
       <span id="deckCount" style="font-size:0.85rem; color:var(--muted); font-weight:700;">0 / 0</span>
     </div>
@@ -142,7 +145,10 @@
           <button class="btn-soft" onclick="shuffleQueue()">シャッフル</button>
           <button id="quickReviewBtn" class="btn-tab" onclick="toggleQuickReviewTag()">★ 直前タグ</button>
         </div>
-        <button class="btn-soft" onclick="revealAllCloze()">穴をすべて開く</button>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn-soft" onclick="revealAllCloze()">穴をすべて開く</button>
+          <button id="backToFrontBtn" class="btn-tab hidden" onclick="flipCard()">おもてへ戻る</button>
+        </div>
       </div>
 
       <div id="cardShell" class="card-shell" onclick="onCardTap(event)">
@@ -151,74 +157,81 @@
       </div>
 
       <div id="flipBar" class="actions one">
-        <button class="btn-main" onclick="flipCard()">答えを見る</button>
+        <button id="flipBtn" class="btn-main" onclick="flipCard()">答えを見る</button>
       </div>
       <div id="gradeBar" class="actions hidden">
-        <button class="btn-peach" onclick="grade(false)">もう一度</button>
+        <button class="btn-peach" onclick="grade(false)">もう一度（後回し）</button>
         <button class="btn-mint" onclick="grade(true)">覚えた！</button>
       </div>
     </section>
 
     <section id="tab-edit" class="hidden">
-      <div class="box">
-        <div style="display:flex; gap:8px; align-items:center; margin-bottom:10px; flex-wrap:wrap;">
-          <input type="text" id="adminTitleInput" placeholder="管理名（編集用・暗記画面には非表示。例: 鑑別_図3）" style="flex:1; min-width:220px;">
-          <span id="editingBadge" class="badge hidden">編集中</span>
-        </div>
-        <input type="text" id="cardTagsInput" placeholder="タグ（空白・読点区切り。例: 直前見直し 鑑別）" style="width:100%; margin-bottom:10px;">
-        <div class="grid2">
-          <div>
-            <div style="font-weight:800; margin-bottom:6px;">おもて（画像のみ・長文OK / Ctrl+Vで画像貼付）</div>
-            <div class="toolbar">
-              <button type="button" onclick="fmt('front','bold')"><b>B</b></button>
-              <button type="button" onclick="fmt('front','underline')"><u>U</u></button>
-              <button type="button" onclick="fmt('front','strikeThrough')"><s>S</s></button>
-              <button type="button" onclick="fmt('front','superscript')">X²</button>
-              <button type="button" onclick="fmt('front','subscript')">X₂</button>
-              <button type="button" onclick="wrapColor('front','red')">赤字</button>
-              <button type="button" onclick="wrapColor('front','mark')">マーカー</button>
-              <button type="button" onclick="makeCloze('front')">選択を穴埋め</button>
-            </div>
-            <div id="frontEditor" class="editor-area" contenteditable="true" onpaste="onPaste(event,'front')"></div>
-            <div style="margin-top:6px; display:flex; gap:8px; align-items:center;">
-              <input type="file" accept="image/*" onchange="onFile(event,'front')">
-              <span id="frontImgInfo" style="font-size:0.78rem; color:var(--muted);"></span>
+      <div class="edit-layout">
+        <aside id="sidebarList" class="box sidebar-list">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+            <div style="font-weight:800;">カード一覧 <span id="listCount" class="badge">0件</span></div>
+            <button type="button" class="btn-tab" onclick="toggleSidebar()">開閉</button>
+          </div>
+          <div class="sidebar-filters" style="display:flex; flex-direction:column; gap:6px;">
+            <input type="text" id="listQuery" placeholder="管理名・本文を検索" oninput="renderList()">
+            <div style="display:flex; gap:6px;">
+              <select id="listTagFilter" onchange="renderList()" style="flex:1;"><option value="">全タグ</option></select>
+              <button type="button" class="btn-tab" onclick="clearListFilter()">解除</button>
             </div>
           </div>
-          <div>
-            <div style="font-weight:800; margin-bottom:6px;">うら（解説・装飾OK）</div>
-            <div class="toolbar">
-              <button type="button" onclick="fmt('back','bold')"><b>B</b></button>
-              <button type="button" onclick="fmt('back','underline')"><u>U</u></button>
-              <button type="button" onclick="fmt('back','strikeThrough')"><s>S</s></button>
-              <button type="button" onclick="fmt('back','superscript')">X²</button>
-              <button type="button" onclick="fmt('back','subscript')">X₂</button>
-              <button type="button" onclick="wrapColor('back','red')">赤字</button>
-              <button type="button" onclick="wrapColor('back','mark')">マーカー</button>
-            </div>
-            <div id="backEditor" class="editor-area" contenteditable="true" onpaste="onPaste(event,'back')"></div>
-            <div style="margin-top:6px; display:flex; gap:8px; align-items:center;">
-              <input type="file" accept="image/*" onchange="onFile(event,'back')">
-              <span id="backImgInfo" style="font-size:0.78rem; color:var(--muted);"></span>
-            </div>
-          </div>
-        </div>
-        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
-          <button class="btn-tab" onclick="clearEditor()">クリア</button>
-          <button class="btn-main" onclick="saveCard()">カードを保存</button>
-        </div>
-      </div>
+          <div id="cardList" class="sidebar-scroll"></div>
+        </aside>
 
-      <div class="box" style="margin-top:12px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
-          <div style="font-weight:800;">登録済みカード <span id="listCount" class="badge">0件</span></div>
-          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-            <input type="text" id="listQuery" placeholder="管理名・本文を検索" oninput="renderList()" style="width:180px;">
-            <select id="listTagFilter" onchange="renderList()"><option value="">全タグ</option></select>
-            <button type="button" class="btn-tab" onclick="clearListFilter()">解除</button>
+        <div class="box">
+          <div style="display:flex; gap:8px; align-items:center; margin-bottom:10px; flex-wrap:wrap;">
+            <input type="text" id="adminTitleInput" placeholder="管理名（編集用・暗記画面には非表示。例: 鑑別_図3）" style="flex:1; min-width:220px;">
+            <span id="editingBadge" class="badge hidden">編集中</span>
+          </div>
+          <input type="text" id="cardTagsInput" placeholder="タグ（空白・読点区切り。例: 直前見直し 鑑別）" style="width:100%; margin-bottom:10px;">
+          <div class="grid2">
+            <div>
+              <div style="font-weight:800; margin-bottom:6px;">おもて（画像のみ・長文OK / Ctrl+Vで画像貼付）</div>
+              <div class="toolbar">
+                <button type="button" onclick="fmt('front','bold')"><b>B</b></button>
+                <button type="button" onclick="fmt('front','underline')"><u>U</u></button>
+                <button type="button" onclick="fmt('front','strikeThrough')"><s>S</s></button>
+                <button type="button" onclick="fmt('front','superscript')">X²</button>
+                <button type="button" onclick="fmt('front','subscript')">X₂</button>
+                <button type="button" onclick="wrapColor('front','red')">赤字</button>
+                <button type="button" onclick="wrapColor('front','mark')">マーカー</button>
+                <button type="button" onclick="makeCloze('front')">選択を穴埋め</button>
+              </div>
+              <div id="frontEditor" class="editor-area" contenteditable="true" onpaste="onPaste(event,'front')"></div>
+              <div style="margin-top:6px; display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <input type="file" accept="image/*" onchange="onFile(event,'front')">
+                <span id="frontImgInfo" style="font-size:0.78rem; color:var(--muted);"></span>
+              </div>
+              <div id="frontImgPreview" class="img-preview hidden"></div>
+            </div>
+            <div>
+              <div style="font-weight:800; margin-bottom:6px;">うら（空欄のまま穴埋め運用も可）</div>
+              <div class="toolbar">
+                <button type="button" onclick="fmt('back','bold')"><b>B</b></button>
+                <button type="button" onclick="fmt('back','underline')"><u>U</u></button>
+                <button type="button" onclick="fmt('back','strikeThrough')"><s>S</s></button>
+                <button type="button" onclick="fmt('back','superscript')">X²</button>
+                <button type="button" onclick="fmt('back','subscript')">X₂</button>
+                <button type="button" onclick="wrapColor('back','red')">赤字</button>
+                <button type="button" onclick="wrapColor('back','mark')">マーカー</button>
+              </div>
+              <div id="backEditor" class="editor-area" contenteditable="true" onpaste="onPaste(event,'back')"></div>
+              <div style="margin-top:6px; display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <input type="file" accept="image/*" onchange="onFile(event,'back')">
+                <span id="backImgInfo" style="font-size:0.78rem; color:var(--muted);"></span>
+              </div>
+              <div id="backImgPreview" class="img-preview hidden"></div>
+            </div>
+          </div>
+          <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+            <button class="btn-tab" onclick="clearEditor()">新規クリア</button>
+            <button class="btn-main" onclick="saveCard()">カードを保存</button>
           </div>
         </div>
-        <div id="cardList" style="display:flex; flex-direction:column; gap:8px;"></div>
       </div>
     </section>
 
@@ -261,7 +274,7 @@
         <path d="M45 52Q47.5 55 50 52Q52.5 55 55 52" stroke="#E45B82" stroke-width="2.2" stroke-linecap="round" fill="none"/>
       </svg>
     </button>
-    <div id="librarianBubble" class="bubble">✦ 星書房へようこそ。管理名とタグで直前復習もできます。</div>
+    <div id="librarianBubble" class="bubble">✦ 左のリストからすぐ再編集できます。「もう一度」は後回しキューへ入ります。</div>
   </div>
   <button class="dock-btn" onclick="toggleDock()">おやすみ</button>
 
@@ -284,7 +297,7 @@
 
     const escapeHtml = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
     const parseTags = raw => [...new Set(String(raw || '').split(/[\s,、]+/).map(x => x.replace(/^#/, '').trim()).filter(Boolean))];
-    function toast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 2000); }
+    function toast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 2200); }
     function say(msg, happy = false) {
       document.getElementById('librarianBubble').textContent = msg;
       const btn = document.getElementById('librarianBtn');
@@ -299,7 +312,8 @@
       }, 45000);
     }
     function toggleDock() { document.getElementById('librarianWrap').classList.toggle('docked'); }
-    function petLibrarian() { say('✦ 眼鏡を直しました。うら面が空でも表の穴を開けますよ。', true); }
+    function petLibrarian() { say('✦ 眼鏡を直しました。穴埋めは表のまま開くこともできますよ。', true); }
+    function toggleSidebar() { document.getElementById('sidebarList').classList.toggle('collapsed'); }
 
     function loadLocal() {
       try { const raw = localStorage.getItem(DATA_KEY); if (raw) state = JSON.parse(raw); } catch {}
@@ -307,7 +321,16 @@
       document.getElementById('gasUrlInput').value = url;
       updateBadge(Boolean(url));
     }
-    function saveLocal() { localStorage.setItem(DATA_KEY, JSON.stringify(state)); }
+    function saveLocal() {
+      try {
+        localStorage.setItem(DATA_KEY, JSON.stringify(state));
+        return true;
+      } catch (e) {
+        console.error(e);
+        toast('⚠️ ローカル保存容量の上限です（Drive同期を確認してください）');
+        return false;
+      }
+    }
     function updateBadge(ok) { const b = document.getElementById('syncBadge'); b.textContent = ok ? 'GAS連携中' : 'ローカル保存'; b.classList.toggle('ok', ok); }
 
     function sanitizeHtml(html) {
@@ -340,6 +363,16 @@
       sel.getRangeAt(0).surroundContents(span);
     }
 
+    function renderImgPreview(side) {
+      const box = document.getElementById(side + 'ImgPreview');
+      const info = document.getElementById(side + 'ImgInfo');
+      const src = draft[side + 'Img'];
+      if (!src) { box.classList.add('hidden'); box.innerHTML = ''; info.textContent = ''; return; }
+      box.classList.remove('hidden');
+      box.innerHTML = `<img src="${src}" alt="プレビュー"><button type="button" class="btn-del" onclick="removeImg('${side}')">画像削除</button>`;
+    }
+    function removeImg(side) { draft[side + 'Img'] = ''; renderImgPreview(side); }
+
     async function compressToWebp(file) {
       return new Promise(res => {
         const r = new FileReader();
@@ -360,20 +393,35 @@
     }
     async function storeImage(side, file) {
       const { dataUrl, base64 } = await compressToWebp(file);
-      let finalUrl = dataUrl;
       const gasUrl = (localStorage.getItem(GAS_KEY) || '').trim();
-      if (gasUrl) {
-        try {
-          toast('Driveへ画像を送信中...');
-          const res = await fetch(gasUrl, { method: 'POST', body: JSON.stringify({ action: 'uploadImage', base64, mimeType: 'image/webp', fileName: side + '_' + Date.now() }) });
-          const j = await res.json(); if (j.ok && j.url) finalUrl = j.url;
-        } catch { toast('Drive送信に失敗したため一時保持します'); }
+      const info = document.getElementById(side + 'ImgInfo');
+      if (!gasUrl) {
+        toast('GAS URL未設定のため画像は保存できません（GAS同期タブで設定してください）');
+        return;
       }
-      draft[side + 'Img'] = finalUrl;
-      document.getElementById(side + 'ImgInfo').textContent = '画像セット済み';
+      info.textContent = 'Drive送信中...';
+      try {
+        const res = await fetch(gasUrl, {
+          method: 'POST',
+          redirect: 'follow',
+          body: JSON.stringify({ action: 'uploadImage', base64, mimeType: 'image/webp', fileName: side + '_' + Date.now() })
+        });
+        const text = await res.text();
+        let j = null;
+        try { j = JSON.parse(text); } catch { throw new Error('JSON以外の応答: ' + text.slice(0, 120)); }
+        if (!res.ok || !j.ok || !j.url) throw new Error(j.error || 'uploadImage失敗');
+        draft[side + 'Img'] = j.url;
+        renderImgPreview(side);
+        info.textContent = 'Drive保存済み';
+        toast('画像をDriveへ保存しました');
+      } catch (err) {
+        console.error('uploadImage error:', err);
+        info.textContent = '送信失敗';
+        toast('画像保存失敗: ' + err.message);
+      }
     }
     function onPaste(e, side) { for (const it of (e.clipboardData?.items || [])) if (it.type.startsWith('image/')) { e.preventDefault(); storeImage(side, it.getAsFile()); break; } }
-    function onFile(e, side) { if (e.target.files[0]) storeImage(side, e.target.files[0]); }
+    function onFile(e, side) { if (e.target.files[0]) storeImage(side, e.target.files[0]); e.target.value = ''; }
 
     function deck() { return state.decks.find(d => d.id === state.activeDeckId) || state.decks[0]; }
     function allCardsWithDeck() {
@@ -404,7 +452,7 @@
       syncAllTagSelects();
     }
 
-    function saveCard() {
+    async function saveCard() {
       const adminTitle = document.getElementById('adminTitleInput').value.trim();
       const tags = parseTags(document.getElementById('cardTagsInput').value);
       const frontHtml = sanitizeHtml(frontEditor.innerHTML);
@@ -417,12 +465,21 @@
       } else {
         d.cards.unshift({ id: 'c_' + Date.now(), adminTitle, tags, frontHtml, backHtml, frontImg: draft.frontImg, backImg: draft.backImg, done: false });
       }
-      clearEditor(); saveLocal(); renderDecks(); rebuildQueue(); renderList(); toast('保存しました');
+      clearEditor();
+      const localOk = saveLocal();
+      renderDecks(); rebuildQueue(); renderList();
+      const gasUrl = (localStorage.getItem(GAS_KEY) || '').trim();
+      if (gasUrl) {
+        try { await pushToGas(); } catch { toast('⚠️ Drive自動同期に失敗しました'); }
+      } else if (localOk) {
+        toast('保存しました');
+      }
     }
     function clearEditor() {
       draft = { id: null, frontImg: '', backImg: '' };
       adminTitleInput.value = ''; cardTagsInput.value = ''; editingBadge.classList.add('hidden');
-      frontEditor.innerHTML = ''; backEditor.innerHTML = ''; frontImgInfo.textContent = ''; backImgInfo.textContent = '';
+      frontEditor.innerHTML = ''; backEditor.innerHTML = '';
+      renderImgPreview('front'); renderImgPreview('back'); renderList();
     }
     function clearListFilter() { listQuery.value = ''; listTagFilter.value = ''; renderList(); }
     function duplicateCard(id) {
@@ -444,18 +501,17 @@
         const plain = (c.frontHtml || '').replace(/<[^>]+>/g, ' ').toLowerCase();
         return (c.adminTitle || '').toLowerCase().includes(q) || plain.includes(q) || tags.some(t => t.toLowerCase().includes(q));
       });
-      listCount.textContent = `${rows.length} / ${d.cards.length}件`;
-      if (!rows.length) { cardList.innerHTML = '<div style="color:var(--muted); font-size:0.86rem; padding:10px;">条件に一致するカードがありません</div>'; return; }
+      listCount.textContent = `${rows.length}/${d.cards.length}`;
+      if (!rows.length) { cardList.innerHTML = '<div style="color:var(--muted); font-size:0.84rem; padding:8px;">該当カードなし</div>'; return; }
       cardList.innerHTML = rows.map(({ c, i }) => {
         const plain = (c.frontHtml || '').replace(/<[^>]+>/g, '').trim();
-        const title = (c.adminTitle || '').trim() || plain || (c.frontImg ? '画像のみのカード' : '無題カード');
-        const tagsHtml = (c.tags || []).map(t => `<span class="badge" style="font-size:0.7rem;">#${escapeHtml(t)}</span>`).join(' ');
-        return `<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; border:1px solid var(--line); padding:8px 12px; border-radius:12px;">
-          <div style="min-width:0; flex:1;">
-            <div style="font-weight:700; font-size:0.9rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">#${i+1} ${c.frontImg?'🖼 ':''}${escapeHtml(title)}</div>
-            ${tagsHtml ? `<div style="display:flex; gap:4px; flex-wrap:wrap; margin-top:4px;">${tagsHtml}</div>` : ''}
-          </div>
-          <div style="display:flex; gap:6px; flex-shrink:0;">
+        const title = (c.adminTitle || '').trim() || plain || (c.frontImg ? '画像のみ' : '無題カード');
+        const tagsHtml = (c.tags || []).map(t => `<span class="badge" style="font-size:0.68rem;">#${escapeHtml(t)}</span>`).join(' ');
+        const activeCls = draft.id === c.id ? 'active' : '';
+        return `<div class="list-item ${activeCls}">
+          <div style="font-weight:700; font-size:0.86rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">#${i+1} ${c.frontImg?'🖼 ':''}${escapeHtml(title)}</div>
+          ${tagsHtml ? `<div style="display:flex; gap:4px; flex-wrap:wrap;">${tagsHtml}</div>` : ''}
+          <div style="display:flex; gap:5px; flex-wrap:wrap;">
             <button class="btn-soft" onclick="editCard('${c.id}')">編集</button>
             <button class="btn-tab" onclick="duplicateCard('${c.id}')">複製</button>
             <button class="btn-del" onclick="delCard('${c.id}')">削除</button>
@@ -468,21 +524,16 @@
       draft = { id: c.id, frontImg: c.frontImg || '', backImg: c.backImg || '' };
       adminTitleInput.value = c.adminTitle || ''; cardTagsInput.value = (c.tags || []).join(' '); editingBadge.classList.remove('hidden');
       frontEditor.innerHTML = c.frontHtml || ''; backEditor.innerHTML = c.backHtml || '';
-      frontImgInfo.textContent = draft.frontImg ? '画像セット済み' : ''; backImgInfo.textContent = draft.backImg ? '画像セット済み' : '';
-      switchTab('edit'); adminTitleInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      renderImgPreview('front'); renderImgPreview('back');
+      if (draft.frontImg) frontImgInfo.textContent = '保存済み画像';
+      if (draft.backImg) backImgInfo.textContent = '保存済み画像';
+      switchTab('edit'); renderList(); adminTitleInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
-    function delCard(id) { const d = deck(); d.cards = d.cards.filter(x => x.id !== id); saveLocal(); renderDecks(); rebuildQueue(); renderList(); }
+    function delCard(id) { const d = deck(); d.cards = d.cards.filter(x => x.id !== id); if (draft.id === id) clearEditor(); saveLocal(); renderDecks(); rebuildQueue(); renderList(); }
 
-    function toggleCrossTagMode() {
-      const on = crossTagMode.checked;
-      studyTagSelect.classList.toggle('hidden', !on);
-      deckSelect.disabled = on;
-      rebuildQueue();
-    }
+    function toggleCrossTagMode() { const on = crossTagMode.checked; studyTagSelect.classList.toggle('hidden', !on); deckSelect.disabled = on; rebuildQueue(); }
     function rebuildQueue() {
-      const onlyWeak = onlyWeakCheckbox().checked;
-      const cross = crossTagMode.checked;
-      const selectedTag = studyTagSelect.value;
+      const onlyWeak = onlyWeakCheckbox().checked; const cross = crossTagMode.checked; const selectedTag = studyTagSelect.value;
       const pool = cross ? allCardsWithDeck() : deck().cards.map(card => ({ card, deckId: deck().id, deckName: deck().name }));
       queue = pool.filter(({ card }) => (!onlyWeak || !card.done) && (!cross || !selectedTag || (card.tags || []).includes(selectedTag)));
       idx = 0; flipped = false; renderCard();
@@ -490,62 +541,81 @@
     const onlyWeakCheckbox = () => document.getElementById('onlyWeak');
     function shuffleQueue() { for (let i = queue.length - 1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [queue[i],queue[j]]=[queue[j],queue[i]]; } idx = 0; flipped = false; renderCard(); }
     function currentEntry() { return queue.length ? queue[idx % queue.length] : null; }
-    function syncQuickReviewBtn() {
-      const cur = currentEntry();
-      const has = Boolean(cur && (cur.card.tags || []).includes('直前見直し'));
-      quickReviewBtn.classList.toggle('active', has);
-    }
+    function syncQuickReviewBtn() { const cur = currentEntry(); quickReviewBtn.classList.toggle('active', Boolean(cur && (cur.card.tags || []).includes('直前見直し'))); }
     function toggleQuickReviewTag() {
       const cur = currentEntry(); if (!cur) return;
       const tags = new Set(cur.card.tags || []);
       if (tags.has('直前見直し')) tags.delete('直前見直し'); else tags.add('直前見直し');
-      cur.card.tags = [...tags];
-      saveLocal(); syncAllTagSelects(); syncQuickReviewBtn(); toast(tags.has('直前見直し') ? '★ 直前見直しを付与' : '直前見直しを解除');
+      cur.card.tags = [...tags]; saveLocal(); syncAllTagSelects(); syncQuickReviewBtn(); toast(tags.has('直前見直し') ? '★ 直前見直しを付与' : '直前見直しを解除');
     }
 
+    function hasBackContent(c) {
+      const plain = (c.backHtml || '').replace(/<[^>]+>/g, '').trim();
+      return Boolean(plain || c.backImg);
+    }
     function renderCard() {
       renderDecks(); syncQuickReviewBtn();
-      const shell = document.getElementById('cardShell');
-      const body = document.getElementById('cardBody');
-      const flipBtn = document.querySelector('#flipBar button');
+      const shell = document.getElementById('cardShell'); const body = document.getElementById('cardBody');
+      const flipBtn = document.getElementById('flipBtn'); const backBtn = document.getElementById('backToFrontBtn');
       const cur = currentEntry();
       if (!cur) {
         progressLabel.textContent = '0 / 0';
         body.innerHTML = '<div style="text-align:center; color:var(--muted); padding:28px;">表示するカードがありません</div>';
-        flipBar.classList.add('hidden'); gradeBar.classList.add('hidden'); return;
+        flipBar.classList.add('hidden'); gradeBar.classList.add('hidden'); backBtn.classList.add('hidden'); return;
       }
       const c = cur.card;
-      progressLabel.textContent = `${(idx % queue.length)+1} / ${queue.length}`;
+      const pos = idx % queue.length;
+      progressLabel.textContent = `${pos + 1} / ${queue.length}`;
       shell.classList.toggle('back', flipped);
       cardSide.textContent = `${flipped ? 'うら' : 'おもて'}${crossTagMode.checked ? ` [${cur.deckName}]` : ''}`;
       cardStatus.textContent = c.done ? '習得済み' : '未習得';
       const html = flipped ? (c.backHtml || '') : (c.frontHtml || '');
       const img = flipped ? (c.backImg || '') : (c.frontImg || '');
-      const plain = html.replace(/<[^>]+>/g,'').trim();
-      if (flipped && !plain && !img) {
+      const plain = html.replace(/<[^>]+>/g, '').trim();
+      if (flipped && !hasBackContent(c)) {
         body.className = 'card-body';
-        body.innerHTML = `<div style="text-align:center; color:var(--muted); padding:24px;">うら面は空欄です。<br><button class="btn-soft" style="margin-top:12px;" onclick="event.stopPropagation(); flipCard();">おもて面へ戻る</button></div>`;
+        body.innerHTML = `<div style="text-align:center; color:var(--muted); padding:24px;">うら面は空欄です（おもて面の穴埋めを開いて確認できます）。<br><button class="btn-soft" style="margin-top:12px;" onclick="event.stopPropagation(); flipCard();">おもて面へ戻る</button></div>`;
       } else {
         body.className = 'card-body' + (img && !plain ? ' img-only' : '');
         body.innerHTML = `${img ? `<img src="${img}" onclick="openZoom(event,'${img}')">` : ''}${html}`;
       }
       body.scrollTop = 0;
+      backBtn.classList.toggle('hidden', !flipped);
+      flipBtn.textContent = flipped ? 'おもて面へ戻る' : (hasBackContent(c) ? '答えを見る' : '採点へ進む（おもてへ戻る）');
       flipBar.classList.remove('hidden');
-      flipBtn.textContent = flipped ? 'おもて面に戻る' : '答えを見る';
       gradeBar.classList.toggle('hidden', !flipped);
     }
     function onCardTap(e) {
       if (e.target.classList.contains('cloze')) { e.target.classList.toggle('revealed'); return; }
       if (['IMG','BUTTON'].includes(e.target.tagName)) return;
-      flipCard();
+      if (!flipped) flipCard();
     }
     function revealAllCloze() { document.querySelectorAll('#cardBody .cloze').forEach(el => el.classList.add('revealed')); }
-    function flipCard() { if (!queue.length) return; flipped = !flipped; renderCard(); }
+    function flipCard() {
+      const cur = currentEntry(); if (!cur) return;
+      if (!flipped) {
+        const unrevealed = document.querySelectorAll('#cardBody .cloze:not(.revealed)');
+        if (!hasBackContent(cur.card) && unrevealed.length) {
+          unrevealed.forEach(el => el.classList.add('revealed'));
+          flipped = true; renderCard(); return;
+        }
+      }
+      flipped = !flipped; renderCard();
+    }
     function grade(ok) {
       const cur = currentEntry(); if (!cur) return;
+      const pos = idx % queue.length;
       cur.card.done = ok; saveLocal();
-      say(ok ? '✦ 素晴らしい。定着が進んでいます。' : '焦らなくて大丈夫。次で取り返しましょう。', ok);
-      if (onlyWeakCheckbox().checked && ok) queue.splice(idx % queue.length, 1); else idx++;
+      if (ok) {
+        say('✦ 素晴らしい。定着が進んでいます。', true);
+        if (onlyWeakCheckbox().checked) queue.splice(pos, 1); else idx++;
+      } else {
+        say('後回しキューに入れました。もう一度くり返しましょう。', false);
+        const [removed] = queue.splice(pos, 1);
+        const insertAt = Math.min(queue.length, pos + 2);
+        queue.splice(insertAt, 0, removed);
+        idx = insertAt % Math.max(1, queue.length);
+      }
       flipped = false; renderCard();
     }
 
@@ -556,17 +626,18 @@
     function saveGasUrl() { const url = gasUrlInput.value.trim(); localStorage.setItem(GAS_KEY, url); updateBadge(Boolean(url)); toast('GAS URLを保存しました'); }
     async function pushToGas() {
       const url = (localStorage.getItem(GAS_KEY) || '').trim(); if (!url) return toast('先にGAS URLを入力してください');
-      const r = await fetch(url, { method: 'POST', body: JSON.stringify({ action: 'save', data: state }) });
+      const r = await fetch(url, { method: 'POST', redirect: 'follow', body: JSON.stringify({ action: 'save', data: state }) });
       const j = await r.json(); toast(j.ok ? 'Driveへ同期しました' : '同期エラー');
     }
     async function pullFromGas() {
       const url = (localStorage.getItem(GAS_KEY) || '').trim(); if (!url) return toast('先にGAS URLを入力してください');
-      const r = await fetch(url + '?action=load'); const j = await r.json();
+      const r = await fetch(url + '?action=load', { redirect: 'follow' }); const j = await r.json();
       if (j.ok && j.data) { state = j.data; saveLocal(); renderDecks(); rebuildQueue(); renderList(); toast('Driveから読み込みました'); }
     }
     function switchTab(name) {
       ['study','edit','sync'].forEach(t => document.getElementById('tab-' + t).classList.toggle('hidden', t !== name));
       document.querySelectorAll('.btn-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+      if (name === 'edit') renderList();
     }
 
     loadLocal(); renderDecks(); rebuildQueue(); renderList();
